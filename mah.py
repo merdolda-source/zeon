@@ -17,7 +17,7 @@ OUTPUT_FILENAME = "mah.m3u"
 STATIC_LOGO = "https://i.hizliresim.com/ogiz7xbm.jpg"
 
 def get_andro_content():
-    print("--- Andro Panel ---")
+    print("--- Andro Panel -")
     results = []
     base_pattern = "https://mahsunsports{}.xyz"
     headers = HEADERS.copy()
@@ -133,7 +133,7 @@ def get_andro_content():
 
 
 def main():
-    print("Ümitm0d AndroTV Bot Başladı...")
+    print(" AndroTV Bot Başladı...")
     all_content = ["#EXTM3U"]
     all_content.extend(get_andro_content())
 
