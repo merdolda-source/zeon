@@ -1,6 +1,7 @@
 import json
 import re
 import sys
+import time
 from collections import Counter
 from urllib.parse import urlparse
 
@@ -50,10 +51,27 @@ def to_https(domain):
     return "https://" + domain
 
 
+def fetch_entries(retries=6):
+    """Firebase geçici hata (503/429/5xx) verirse bekleyip tekrar dener."""
+    last = None
+    for attempt in range(1, retries + 1):
+        try:
+            r = requests.post(FIREBASE_URL, headers=FIREBASE_HEADERS, json=FIREBASE_BODY, timeout=20)
+            if r.status_code == 200:
+                return r.json().get("entries", {})
+            last = f"HTTP {r.status_code}"
+            if r.status_code not in (429, 500, 502, 503, 504):
+                break
+        except requests.RequestException as e:
+            last = f"{type(e).__name__}: {e}"
+        wait = min(5 * attempt, 30)
+        print(f"⏳ Deneme {attempt}/{retries} başarısız ({last}), {wait} sn sonra tekrar...")
+        time.sleep(wait)
+    raise RuntimeError(last)
+
+
 def get_domain():
-    r = requests.post(FIREBASE_URL, headers=FIREBASE_HEADERS, json=FIREBASE_BODY, timeout=20)
-    r.raise_for_status()
-    entries = r.json().get("entries", {})
+    entries = fetch_entries()
 
     for key in [DOMAIN_KEY] + FALLBACK_KEYS:
         val = entries.get(key, "").strip()
@@ -131,8 +149,9 @@ def main():
     try:
         domain = get_domain()
     except Exception as e:
-        print(f"❌ Domain alınamadı: {type(e).__name__} - {e}")
-        sys.exit(1)
+        # Geçici kesinti: mevcut dosya olduğu gibi kalır, bir sonraki çalışmada tekrar denenir.
+        print(f"⚠️ Domain alınamadı ({e}). Mevcut dosya korundu, sonraki çalışmada tekrar denenecek.")
+        sys.exit(0)
 
     if not domain:
         print("❌ Geçerli domain bulunamadı.")
