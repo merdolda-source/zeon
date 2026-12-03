@@ -24,7 +24,7 @@ jobs:
         run: pip install requests beautifulsoup4 pycryptodome urllib3
 
       - name: Botu çalıştır
-        run: python umitmodspor_bot.py
+        run: python mah.py
 
       - name: Değişiklik varsa commit/push
         run: |
