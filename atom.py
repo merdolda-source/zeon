@@ -92,48 +92,109 @@ def find_active_atomsportv_domain():
 
 # --- KANAL M3U8 ÇEKME ---
 
+DEBUG = True
+M3U8_ANY = re.compile(r'https?:(?:\\?/){2}[^"\'\s<>\\]*(?:\\/[^"\'\s<>\\]*)*?\.m3u8[^"\'\s<>]*')
+
+
+def log(*a):
+    if DEBUG:
+        print("   [debug]", *a)
+
+
+def clean(url):
+    return url.replace('\\/', '/').replace('\\', '')
+
+
+def extract_m3u8(text):
+    """Metin içinden m3u8 linki bul (bilinen anahtarlar, sonra genel arama)."""
+    for pattern in (
+        r'"deismackanal"\s*:\s*"(.*?)"',
+        r'"(?:stream|url|source|src|file|link)"\s*:\s*"(.*?\.m3u8.*?)"',
+    ):
+        m = re.search(pattern, text)
+        if m and m.group(1):
+            return clean(m.group(1))
+    m = M3U8_ANY.search(text)
+    if m:
+        return clean(m.group(0))
+    return None
+
+
+PRIMARY_API = "https://teletv15.top/load/yayinlink.php?id="
+BACKUP_API = "https://streamsport365.com/cinema"
+
+
+def fix_edge(url):
+    # Sayfadaki player de edge4 -> edge3 çeviriyor
+    return url.replace("edge4.", "edge3.")
+
+
+def find_api_prefix(html):
+    """Sayfa kaynağında yayinlink.php adresi değişmişse onu yakala."""
+    m = re.search(r'["\'`](https?://[^"\'`\s]+/yayinlink\.php\?id=)', html)
+    return m.group(1) if m else PRIMARY_API
+
+
 def get_channel_m3u8(channel_id, base_domain):
     local_headers = HEADERS.copy()
-    local_headers['Referer'] = base_domain
+    local_headers['Referer'] = base_domain + "/"
+    local_headers['Origin'] = base_domain
 
+    api_prefix = PRIMARY_API
+
+    # 0. Sayfayı çek (API adresi değişmişse yakalamak için)
     try:
-        # 1. matches?id= endpoint
-        matches_url = f"{base_domain}/matches?id={channel_id}"
-        response = requests.get(matches_url, headers=local_headers, timeout=10)
-        html = response.text
+        page = requests.get(f"{base_domain}/matches?id={channel_id}",
+                            headers=local_headers, timeout=10)
+        log(f"{channel_id}: sayfa {page.status_code}, {len(page.text)} bayt")
+        api_prefix = find_api_prefix(page.text)
+        direct = extract_m3u8(page.text)
+        if direct:
+            return fix_edge(direct)
+    except Exception as e:
+        log(f"{channel_id}: sayfa hatası: {e}")
 
-        # 2. fetch URL'sini bul
-        fetch_match = re.search(r'fetch\("(.*?)"', html)
-        if not fetch_match:
-            fetch_match = re.search(r'fetch\(\s*["\'](.*?)["\']', html)
+    # 1. Ana kaynak: teletv15 yayinlink.php
+    try:
+        url = api_prefix + channel_id
+        r = requests.get(url, headers=local_headers, timeout=10)
+        log(f"GET {url} -> {r.status_code}, {len(r.text)} bayt")
+        found = None
+        try:
+            data = r.json()
+            val = data.get("deismackanal", "")
+            if "m3u8" in val:
+                found = val
+        except Exception:
+            found = extract_m3u8(r.text)
+        if found:
+            return fix_edge(clean(found))
+        log("yanıt başı:", r.text[:300].replace("\n", " "))
+    except Exception as e:
+        log(f"ana kaynak hatası: {e}")
 
-        if fetch_match:
-            fetch_url_part = fetch_match.group(1).strip()
-            custom_headers = local_headers.copy()
-            custom_headers['Origin'] = base_domain
+    # 2. Yedek kaynak: streamsport365 cinema
+    try:
+        r = requests.post(
+            BACKUP_API,
+            headers={"Content-Type": "application/json", "Accept": "*/*",
+                     "User-Agent": HEADERS["User-Agent"]},
+            json={"AppId": "5000", "AppVer": "1", "VpcVer": "1.0.12",
+                  "Language": "en", "Token": "", "VideoId": channel_id},
+            timeout=10,
+        )
+        log(f"POST {BACKUP_API} -> {r.status_code}, {len(r.text)} bayt")
+        try:
+            val = r.json().get("URL", "")
+        except Exception:
+            val = ""
+        if val:
+            return fix_edge(clean(val))
+        log("yedek yanıt başı:", r.text[:300].replace("\n", " "))
+    except Exception as e:
+        log(f"yedek kaynak hatası: {e}")
 
-            if not fetch_url_part.startswith('http'):
-                fetch_url = f"{base_domain}{fetch_url_part}"
-            else:
-                fetch_url = fetch_url_part
-
-            if not fetch_url.endswith(channel_id):
-                fetch_url = fetch_url + channel_id
-
-            response2 = requests.get(fetch_url, headers=custom_headers, timeout=10)
-            fetch_data = response2.text
-
-            # 3. m3u8 linkini bul
-            m3u8_match = re.search(r'"deismackanal":"(.*?)"', fetch_data)
-            if not m3u8_match:
-                m3u8_match = re.search(r'"(?:stream|url|source)":\s*"(.*?\.m3u8)"', fetch_data)
-
-            if m3u8_match:
-                return m3u8_match.group(1).replace('\\', '')
-
-        return None
-    except Exception:
-        return None
+    return None
 
 
 def main():
