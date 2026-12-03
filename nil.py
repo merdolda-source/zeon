@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-import json
-import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
-from urllib.parse import quote
 
 TOTAL = 1000
 WORKERS = 20
 TIMEOUT = 8
 RETRIES = 2
-OUTPUT_M3U = "nil.m3u"
-ORIGIN = "https://www.ginikoturkish.com"
-
-# Doluysa m3u'daki adresler PHP proxy'den geçer (örn. https://site.com/proxy.php)
-
+OUTPUT = "nil.m3u"
 ALLOWED_DOMAIN = "trn03.tulix.tv"
+ORIGIN = "https://www.ginikoturkish.com"
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -95,27 +89,21 @@ def check_channel(ch_id):
         logo = m.group(1) if m else f"https://www.giniko.com/logos/190x110/{ch_id}.jpg"
 
     print(f"✓ {ch_id}: {name}", flush=True)
-    return {"id": ch_id, "name": name, "logo": logo,
-            "stream": stream_url, "xmlUrl": url}
+    return {"id": ch_id, "name": name, "logo": logo, "stream": stream_url}
 
 
 def write_m3u(results):
-    ua = HEADERS["User-Agent"]
-    ref = HEADERS["Referer"]
     lines = ["#EXTM3U"]
     for ch in results:
         name = ch["name"].replace(",", " ")
         lines.append(
             f'#EXTINF:-1 tvg-id="{ch["id"]}" tvg-name="{name}" '
             f'tvg-logo="{ch["logo"]}" group-title="Giniko",{name}')
-        if PROXY_URL:
-            lines.append(f'{PROXY_URL}?k={quote(PROXY_KEY)}&ch={ch["id"]}')
-        else:
-            lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
-            lines.append(f"#EXTVLCOPT:http-referrer={ref}")
-            lines.append(f"#EXTVLCOPT:http-origin={ORIGIN}")
-            lines.append(ch["stream"])
-    with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
+        lines.append(f'#EXTVLCOPT:http-user-agent={HEADERS["User-Agent"]}')
+        lines.append(f'#EXTVLCOPT:http-referrer={HEADERS["Referer"]}')
+        lines.append(f"#EXTVLCOPT:http-origin={ORIGIN}")
+        lines.append(ch["stream"])
+    with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
 
@@ -142,11 +130,8 @@ def main():
         sys.exit(1)
 
     results.sort(key=lambda x: x["id"])
-    with open(OUTPUT, "w", encoding="utf-8") as f:
-        json.dump(results, f, ensure_ascii=False, indent=2)
-
     write_m3u(results)
-    print(f"\nToplam {len(results)} kanal bulundu")
+    print(f"\nToplam {len(results)} kanal bulundu -> {OUTPUT}")
 
 
 if __name__ == "__main__":
