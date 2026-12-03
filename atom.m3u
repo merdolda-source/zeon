@@ -8,7 +8,19 @@ https://css.d6e3ess4e065k2.help//b2/tracks-v1a1/mono.m3u8
 https://css.d6e3ess4e065k2.help//b3/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="bein-sports-4" tvg-name="beIN Sports 4",beIN Sports 4
 https://css.d6e3ess4e065k2.help//b4/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="s-sport" tvg-name="S Sport 1",S Sport 1
+#EXTINF:-1 tvg-id="bein-sports-5" tvg-name="beIN Sports 5",beIN Sports 5
+https://css.d6e3ess4e065k2.help//b5/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="bein-sports-max-1" tvg-name="beIN Sports Max 1",beIN Sports Max 1
+https://css.d6e3ess4e065k2.help//bm1/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="bein-sports-max-2" tvg-name="beIN Sports Max 2",beIN Sports Max 2
+https://css.d6e3ess4e065k2.help//bm2/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="s-sport" tvg-name="S Sport",S Sport
 https://css.d6e3ess4e065k2.help//ss/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-id="s-sport-2" tvg-name="S Sport 2",S Sport 2
 https://css.d6e3ess4e065k2.help//ss2/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="trt-spor" tvg-name="TRT Spor",TRT Spor
+https://css.d6e3ess4e065k2.help//trtspor/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="trt-1" tvg-name="TRT 1",TRT 1
+https://css.d6e3ess4e065k2.help//trt1/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="a-spor" tvg-name="A Spor",A Spor
+https://css.d6e3ess4e065k2.help//aspor/tracks-v1a1/mono.m3u8
