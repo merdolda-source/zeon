@@ -12,13 +12,11 @@ TOTAL = 1000
 WORKERS = 20
 TIMEOUT = 8
 RETRIES = 2
-OUTPUT = "channels5.json"
-OUTPUT_M3U = "channels5.m3u"
+OUTPUT_M3U = "nil.m3u"
 ORIGIN = "https://www.ginikoturkish.com"
 
 # Doluysa m3u'daki adresler PHP proxy'den geçer (örn. https://site.com/proxy.php)
-PROXY_URL = os.environ.get("PROXY_URL", "https://viptine.site/gin.php").strip()
-PROXY_KEY = os.environ.get("PROXY_KEY", "test12345").strip()
+
 ALLOWED_DOMAIN = "trn03.tulix.tv"
 
 HEADERS = {
