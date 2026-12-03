@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-name="Kanal 1",Kanal 1
+https://m.prectv49.lol/live/kanal1/playlist.m3u8
+#EXTINF:-1 tvg-name="Kanal 2",Kanal 2
+https://m.prectv49.lol/live/kanal2/playlist.m3u8
