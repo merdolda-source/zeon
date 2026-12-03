@@ -1,0 +1,45 @@
+name: Update rec
+
+on:
+  schedule:
+    - cron: '*/30 * * * *' # Her 30 dakikada bir
+  workflow_dispatch: # Manuel tetikleme
+
+concurrency:
+  group: update-rec
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Run rec Script
+        run: python rec.py
+
+      - name: Commit and Push
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add r2.m3u
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+            exit 0
+          fi
+          git commit -m "Rec: r2.m3u domain güncellendi"
+          git pull --rebase || true
+          git push
