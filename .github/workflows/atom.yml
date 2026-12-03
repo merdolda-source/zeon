@@ -35,11 +35,11 @@ jobs:
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
-          git add -A osi/ || true
+          git add atom.m3u
           if git diff --cached --quiet; then
             echo "Değişiklik yok"
             exit 0
           fi
-          git commit -m "Atom: osi klasörü güncellendi"
+          git commit -m "Atom: atom.m3u güncellendi"
           git pull --rebase || true
           git push
