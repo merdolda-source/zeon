@@ -18,7 +18,7 @@ ORIGIN = "https://www.ginikoturkish.com"
 
 # Doluysa m3u'daki adresler PHP proxy'den geçer (örn. https://site.com/proxy.php)
 PROXY_URL = os.environ.get("PROXY_URL", "https://viptine.site/gin.php").strip()
-PROXY_KEY = os.environ.get("PROXY_KEY", "BURAYA_UZUN_RASTGELE_BIR_ANAHTAR_YAZIN").strip()
+PROXY_KEY = os.environ.get("PROXY_KEY", "test12345").strip()
 ALLOWED_DOMAIN = "trn03.tulix.tv"
 
 HEADERS = {
