@@ -1,9 +1,13 @@
-name: Update umitt
+name: Update atom
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
-  workflow_dispatch:
+    - cron: '*/5 * * * *' # Her 5 dakikada bir çalışır
+  workflow_dispatch: # Manuel tetikleme
+
+concurrency:
+  group: update-atom
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,13 +28,18 @@ jobs:
       - name: Install Dependencies
         run: pip install requests
 
-      - name: Run umitt Script
+      - name: Run atom Script
         run: python atom.py
 
       - name: Commit and Push
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"
-          git add osi/*.m3u8
-          git commit -m "Umit: osi klasörü güncellendi" || exit 0
+          git add -A osi/ || true
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok"
+            exit 0
+          fi
+          git commit -m "Atom: osi klasörü güncellendi"
+          git pull --rebase || true
           git push
