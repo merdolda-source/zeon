@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 import json
+import os
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
+from urllib.parse import quote
 
 TOTAL = 1000
 WORKERS = 20
@@ -13,6 +15,10 @@ RETRIES = 2
 OUTPUT = "channels5.json"
 OUTPUT_M3U = "channels5.m3u"
 ORIGIN = "https://www.ginikoturkish.com"
+
+# Doluysa m3u'daki adresler PHP proxy'den geçer (örn. https://site.com/proxy.php)
+PROXY_URL = os.environ.get("PROXY_URL", "https://viptine.site/gin.php").strip()
+PROXY_KEY = os.environ.get("PROXY_KEY", "BURAYA_UZUN_RASTGELE_BIR_ANAHTAR_YAZIN").strip()
 ALLOWED_DOMAIN = "trn03.tulix.tv"
 
 HEADERS = {
@@ -104,10 +110,13 @@ def write_m3u(results):
         lines.append(
             f'#EXTINF:-1 tvg-id="{ch["id"]}" tvg-name="{name}" '
             f'tvg-logo="{ch["logo"]}" group-title="Giniko",{name}')
-        lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
-        lines.append(f"#EXTVLCOPT:http-referrer={ref}")
-        lines.append(f"#EXTVLCOPT:http-origin={ORIGIN}")
-        lines.append(ch["stream"])
+        if PROXY_URL:
+            lines.append(f'{PROXY_URL}?k={quote(PROXY_KEY)}&ch={ch["id"]}')
+        else:
+            lines.append(f"#EXTVLCOPT:http-user-agent={ua}")
+            lines.append(f"#EXTVLCOPT:http-referrer={ref}")
+            lines.append(f"#EXTVLCOPT:http-origin={ORIGIN}")
+            lines.append(ch["stream"])
     with open(OUTPUT_M3U, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
