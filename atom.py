@@ -10,7 +10,7 @@ warnings.filterwarnings('ignore')
 OUTPUT_FILE = "atom.m3u"          # Tek çıktı dosyası (osi klasörüne gerek yok)
 DEBUG = False                     # Sorun olursa True yap
 SCAN_RANGE = range(480, 1500)
-FALLBACK_DOMAIN = "https://www.atomsportv522.top"
+FALLBACK_DOMAIN = "https://www.atomsportv520.top"
 PRIMARY_API = "https://teletv15.top/load/yayinlink.php?id="
 BACKUP_API = "https://streamsport365.com/cinema"
 
