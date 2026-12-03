@@ -21,16 +21,22 @@ HEADERS = {
 
 # Bilinen kanallar (site ana sayfasından bulunamazsa yedek liste olarak da kullanılır)
 KNOWN_CHANNELS = {
-    "bein-sports-1": "beIN Sports 1",
-    "bein-sports-2": "beIN Sports 2",
-    "bein-sports-3": "beIN Sports 3",
-    "bein-sports-4": "beIN Sports 4",
-    "s-sport":       "S Sport 1",
-    "s-sport-2":     "S Sport 2",
-    "tivibu-spor-1": "Tivibu Spor 1",
-    "tivibu-spor-2": "Tivibu Spor 2",
-    "tivibu-spor-3": "Tivibu Spor 3",
-    "tivibu-spor-4": "Tivibu Spor 4",
+    "bein-sports-1":     "beIN Sports 1",
+    "bein-sports-2":     "beIN Sports 2",
+    "bein-sports-3":     "beIN Sports 3",
+    "bein-sports-4":     "beIN Sports 4",
+    "bein-sports-5":     "beIN Sports 5",
+    "bein-sports-max-1": "beIN Sports Max 1",
+    "bein-sports-max-2": "beIN Sports Max 2",
+    "s-sport":           "S Sport",
+    "s-sport-2":         "S Sport 2",
+    "trt-spor":          "TRT Spor",
+    "trt-1":             "TRT 1",
+    "a-spor":            "A Spor",
+    "tivibu-spor-1":     "Tivibu Spor 1",
+    "tivibu-spor-2":     "Tivibu Spor 2",
+    "tivibu-spor-3":     "Tivibu Spor 3",
+    "tivibu-spor-4":     "Tivibu Spor 4",
 }
 
 DISCOVER_PAGES = ["/", "/channels", "/kanallar", "/canli-tv", "/tv"]
