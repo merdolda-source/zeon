@@ -19,19 +19,21 @@ HEADERS = {
     "Referer": "https://www.google.com/"
 }
 
-# (site id, kanal adı, grup)
-CHANNEL_MAP = [
-    ("bein-sports-1", "beIN Sports 1", "beIN"),
-    ("bein-sports-2", "beIN Sports 2", "beIN"),
-    ("bein-sports-3", "beIN Sports 3", "beIN"),
-    ("bein-sports-4", "beIN Sports 4", "beIN"),
-    ("s-sport",       "S Sport 1",     "S Sport"),
-    ("s-sport-2",     "S Sport 2",     "S Sport"),
-    ("tivibu-spor-1", "Tivibu Spor 1", "Tivibu"),
-    ("tivibu-spor-2", "Tivibu Spor 2", "Tivibu"),
-    ("tivibu-spor-3", "Tivibu Spor 3", "Tivibu"),
-    ("tivibu-spor-4", "Tivibu Spor 4", "Tivibu"),
-]
+# Bilinen kanallar (site ana sayfasından bulunamazsa yedek liste olarak da kullanılır)
+KNOWN_CHANNELS = {
+    "bein-sports-1": "beIN Sports 1",
+    "bein-sports-2": "beIN Sports 2",
+    "bein-sports-3": "beIN Sports 3",
+    "bein-sports-4": "beIN Sports 4",
+    "s-sport":       "S Sport 1",
+    "s-sport-2":     "S Sport 2",
+    "tivibu-spor-1": "Tivibu Spor 1",
+    "tivibu-spor-2": "Tivibu Spor 2",
+    "tivibu-spor-3": "Tivibu Spor 3",
+    "tivibu-spor-4": "Tivibu Spor 4",
+}
+
+DISCOVER_PAGES = ["/", "/channels", "/kanallar", "/canli-tv", "/tv"]
 
 M3U8_ANY = re.compile(r'https?:(?:\\?/){2}[^"\'\s<>\\]*(?:\\/[^"\'\s<>\\]*)*?\.m3u8[^"\'\s<>]*')
 
@@ -179,19 +181,53 @@ def get_channel_m3u8(channel_id, base_domain):
     return None
 
 
+def pretty_name(cid):
+    if cid in KNOWN_CHANNELS:
+        return KNOWN_CHANNELS[cid]
+    words = cid.replace("_", "-").split("-")
+    return " ".join(w.upper() if w in ("tv", "hd", "fhd") else w.capitalize() for w in words)
+
+
+def discover_channels(base_domain):
+    """Sitedeki TÜM kanalları (matches?id=...) bul. Bilinenler de listeye eklenir."""
+    h = HEADERS.copy()
+    h['Referer'] = base_domain + "/"
+    found = []
+    for path in DISCOVER_PAGES:
+        try:
+            r = requests.get(base_domain + path, headers=h, timeout=10)
+            if r.status_code != 200:
+                continue
+            for cid in re.findall(r'matches\?id=([A-Za-z0-9_.\-]+)', r.text):
+                if cid not in found:
+                    found.append(cid)
+            log(f"{path}: toplam {len(found)} kanal id")
+        except Exception as e:
+            log(f"{path} hatası: {e}")
+    for cid in KNOWN_CHANNELS:
+        if cid not in found:
+            found.append(cid)
+    print(f"📺 {len(found)} kanal bulundu")
+    return found
+
+
 def main():
     print("--- Atom Bot (AtomSporTV) Başlatıldı ---")
 
     cached_domain, old_links = read_existing()
     base_domain = find_active_domain(cached_domain)
+    channel_ids = discover_channels(base_domain)
 
     print(f"\n⚡ Linkler '{OUTPUT_FILE}' dosyasına yazılıyor...")
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        results = list(ex.map(lambda c: get_channel_m3u8(c, base_domain), channel_ids))
 
     out = ["#EXTM3U", f"#ATOMDOMAIN:{base_domain}"]
     fresh = kept = 0
 
-    for site_id, name, group in CHANNEL_MAP:
-        url = get_channel_m3u8(site_id, base_domain)
+    for site_id, url in zip(channel_ids, results):
+        name = pretty_name(site_id)
         if url:
             fresh += 1
             print(f"💾 {name}")
@@ -202,7 +238,7 @@ def main():
         else:
             print(f"⚠️ Bulunamadı: {name} ({site_id})")
             continue
-        out.append(f'#EXTINF:-1 tvg-id="{site_id}" tvg-name="{name}" group-title="{group}",{name}')
+        out.append(f'#EXTINF:-1 tvg-id="{site_id}" tvg-name="{name}",{name}')
         out.append(url)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
