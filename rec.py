@@ -13,6 +13,8 @@ M3U_FILE = "r2.m3u"
 # Örnek: ("Kanal 1", "/live/kanal1/playlist.m3u8")
 # Liste boşsa mevcut r2.m3u'daki domain güncellenir (dosya yoksa hata verir).
 CHANNELS = [
+    ("Kanal 1", "/live/kanal1/playlist.m3u8"),
+    ("Kanal 2", "/live/kanal2/playlist.m3u8"),
 ]
 DOMAIN_KEY = "rectv_domain"           # Firebase config'teki güncel yayın domaini
 FALLBACK_KEYS = ["fastly_tv"]         # DOMAIN_KEY boşsa sırayla denenir
