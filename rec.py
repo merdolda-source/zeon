@@ -8,6 +8,12 @@ import requests
 
 # --- AYARLAR ---
 M3U_FILE = "r2.m3u"
+
+# r2.m3u bu listeden SIFIRDAN kurulur. Her satır: (kanal adı, domain sonrası yol)
+# Örnek: ("Kanal 1", "/live/kanal1/playlist.m3u8")
+# Liste boşsa mevcut r2.m3u'daki domain güncellenir (dosya yoksa hata verir).
+CHANNELS = [
+]
 DOMAIN_KEY = "rectv_domain"           # Firebase config'teki güncel yayın domaini
 FALLBACK_KEYS = ["fastly_tv"]         # DOMAIN_KEY boşsa sırayla denenir
 
@@ -64,6 +70,27 @@ def get_domain():
     return None
 
 
+def build_m3u(path, domain, channels):
+    out = ["#EXTM3U"]
+    for name, route in channels:
+        out.append(f'#EXTINF:-1 tvg-name="{name}",{name}')
+        out.append(domain + "/" + route.lstrip("/"))
+    new = "\n".join(out) + "\n"
+
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == new:
+                print("ℹ️ Değişiklik yok.")
+                return False
+    except FileNotFoundError:
+        pass
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+    print(f"✅ {path} sıfırdan oluşturuldu ({len(channels)} kanal).")
+    return True
+
+
 def update_m3u(path, new_domain):
     with open(path, encoding="utf-8") as f:
         lines = f.read().split("\n")
@@ -109,10 +136,14 @@ def main():
         print("❌ Geçerli domain bulunamadı.")
         sys.exit(1)
 
+    if CHANNELS:
+        build_m3u(M3U_FILE, domain, CHANNELS)
+        return
+
     try:
         update_m3u(M3U_FILE, domain)
     except FileNotFoundError:
-        print(f"❌ {M3U_FILE} bulunamadı.")
+        print(f"❌ {M3U_FILE} yok ve CHANNELS listesi boş. rec.py içindeki CHANNELS'a kanal ekleyin.")
         sys.exit(1)
 
 
