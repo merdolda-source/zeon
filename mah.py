@@ -24,6 +24,47 @@ def get_andro_content():
     base_pattern = "https://mahsunsports{}.xyz"
     headers = HEADERS.copy()
 
+    # SABIT KANAL LISTESI (KALDI)
+    channels = [
+        ("androstreamlivebiraz1", 'TR:citron 1 HD'),
+        ("androstreamlivebs1", 'TR:citroen 1 HD'),
+        ("androstreamlivebs2", 'TR:citroen 2 HD'),
+        ("androstreamlivebs3", 'TR:citroen 3 HD'),
+        ("androstreamlivebs4", 'TR:citroen 4 HD'),
+        ("androstreamlivebs5", 'TR:citroen 5 HD'),
+        ("androstreamlivebsm1", 'TR:citroen Max 1 HD'),
+        ("androstreamlivebsm2", 'TR:citroen Max 2 HD'),
+        ("androstreamlivess1", 'TR:Sami 1 HD'),
+        ("androstreamlivess2", 'TR:Sami 2 HD'),
+        ("androstreamlivets", 'TR:mokoko Sport HD'),
+        ("androstreamlivets1", 'TR:mokoko Sport 1 HD'),
+        ("androstreamlivets2", 'TR:mokoko Sport 2 HD'),
+        ("androstreamlivets3", 'TR:mokoko Sport 3 HD'),
+        ("androstreamlivets4", 'TR:mokoko Sport 4 HD'),
+        ("androstreamlivesm1", 'TR:So 1 HD'),
+        ("androstreamlivesm2", 'TR:So 2 HD'),
+        ("androstreamlivees1", 'TR:Euro 1 HD'),
+        ("androstreamlivees2", 'TR:Euro 2 HD'),
+        ("androstreamliveexn", 'TR:exo HD'),
+        ("androstreamliveexn1", 'TR:exo 1 HD'),
+        ("androstreamliveexn2", 'TR:exo 2 HD'),
+        ("androstreamliveexn3", 'TR:exo 3 HD'),
+        ("androstreamliveexn4", 'TR:exo 4 HD'),
+        ("androstreamliveexn5", 'TR:exo 5 HD'),
+        ("androstreamliveexn6", 'TR:exo 6 HD'),
+        ("androstreamliveexn7", 'TR:exo 7 HD'),
+        ("androstreamliveexn8", 'TR:exo 8 HD'),
+        ("androstreamlivelivetb", 'TR:tab HD'),
+        ("androstreamlivetb1", 'TR:tab 1 HD'),
+        ("androstreamlivetb2", 'TR:tab 2 HD'),
+        ("androstreamlivetb3", 'TR:tab 3 HD'),
+        ("androstreamlivetb4", 'TR:tab 4 HD'),
+        ("androstreamlivetb5", 'TR:tab 5 HD'),
+        ("androstreamlivetb6", 'TR:tab 6 HD'),
+        ("androstreamlivetb7", 'TR:tab 7 HD'),
+        ("androstreamlivetb8", 'TR:tab 8 HD'),
+    ]
+
     def check_domain(index):
         url = base_pattern.format(index)
         try:
@@ -51,7 +92,53 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
 
-    # Sayfadaki matches verisini bulmak icin ilk once event.html?id=... sayfasini aciyoruz
+    # ========== MATCHES OTOMATIK CEKME ==========
+    print("Matches verisi cekiliyor (script4.js)...")
+    matches_channels = []
+
+    try:
+        script4_url = f"{active_site}/script4.js"
+        r_script4 = requests.get(script4_url, headers=headers, verify=False, timeout=15)
+        karsilasmalar_match = re.search(
+            r'karsilasmalar\s*=\s*(\[.*?\])\s*;',
+            r_script4.text,
+            re.DOTALL
+        )
+        if karsilasmalar_match:
+            matches_data = json.loads(karsilasmalar_match.group(1))
+            print(f"Matches bulundu: {len(matches_data)} adet mac")
+
+            for m in matches_data:
+                url_field = m.get("url", "")
+                # /event.html?id=androstreamlivebs1 -> androstreamlivebs1
+                id_match = re.search(r'id=([a-zA-Z0-9_\-]+)', url_field)
+                if id_match:
+                    cid = id_match.group(1)
+                    cname = m.get("title", cid)
+                    # Tarih ve lig bilgisini de ekle
+                    tarih = m.get("tarih", "")
+                    league = m.get("league", "")
+                    live = m.get("live", False)
+                    live_tag = " [CANLI]" if live else ""
+                    full_name = f"{cname}{live_tag} | {league} | {tarih}"
+                    matches_channels.append((cid, full_name))
+        else:
+            print("Matches (karsilasmalar) bulunamadi.")
+    except Exception as e:
+        print(f"Matches cekme hatasi: {e}")
+
+    # Channels + Matches birlestir (tekrar yok)
+    all_channels = list(channels)  # Sabit kanallar once
+    existing_ids = {c[0] for c in all_channels}
+    for cid, cname in matches_channels:
+        if cid not in existing_ids:
+            all_channels.append((cid, cname))
+            existing_ids.add(cid)
+
+    print(f"Toplam kanal sayisi: {len(all_channels)}")
+    # ========== MATCHES BITIS ==========
+
+    # Event sayfasindan baseurls al
     event_url = f"{active_site}/event.html?id=androstreamlivebs1"
     print(f"Event sayfasi kontrol ediliyor: {event_url}")
 
@@ -62,7 +149,6 @@ def get_andro_content():
         print(f"Andro Panel: Event sayfasi alinamadi. Hata: {e}")
         return results
 
-    # 1) baseurls dizisini al
     baseurl_match = re.search(r'baseurls\s*=\s*\[(.*?)\]', h2_text, re.DOTALL | re.IGNORECASE)
     if not baseurl_match:
         print("Andro Panel: baseurls dizisi event sayfasinda bulunamadi.")
@@ -73,50 +159,9 @@ def get_andro_content():
     servers = list(set(servers))
     print(f"Bulunan Sunucular: {servers}")
 
-    # 2) matches / channels verisini otomatik al
-    channels = []
-
-    # matches = [...] seklinde JS dizisi
-    matches_match = re.search(r'matches\s*=\s*(\[.*?\])\s*;', h2_text, re.DOTALL | re.IGNORECASE)
-    if matches_match:
-        try:
-            matches_data = json.loads(matches_match.group(1))
-            for m in matches_data:
-                cid = m.get("id") or m.get("channel_id") or m.get("cid") or ""
-                cname = m.get("name") or m.get("title") or m.get("channel_name") or cid
-                if cid:
-                    channels.append((cid, cname))
-        except Exception as e:
-            print(f"Andro Panel: matches JSON parse edilemedi: {e}")
-
-    # Eger matches yoksa, event.html sayfasindaki id=... linklerinden kanal listesi cikart
-    if not channels:
-        id_links = re.findall(r'event\.html\?id=([a-zA-Z0-9_\-]+)', h2_text)
-        id_links = list(dict.fromkeys(id_links))  # sirayi koruyarak tekil yap
-        for cid in id_links:
-            channels.append((cid, cid))
-
-    # Hala yoksa, ana sayfada kanal listesi olabilir
-    if not channels:
-        try:
-            r_home = requests.get(active_site, headers=headers, verify=False, timeout=10)
-            home_text = r_home.text
-            id_links = re.findall(r'event\.html\?id=([a-zA-Z0-9_\-]+)', home_text)
-            id_links = list(dict.fromkeys(id_links))
-            for cid in id_links:
-                channels.append((cid, cid))
-        except Exception as e:
-            print(f"Andro Panel: Ana sayfa alinamadi: {e}")
-
-    if not channels:
-        print("Andro Panel: Hic kanal bulunamadi.")
-        return results
-
-    print(f"Bulunan Kanal Sayisi: {len(channels)}")
-
-    # 3) Aktif sunuculari test et
+    # Aktif sunuculari test et
     active_servers = []
-    test_id = channels[0][0]
+    test_id = "androstreamlivebs1"
     for server in servers:
         server = server.rstrip('/')
         test_url = f"{server}/{test_id}.m3u8" if "checklist" in server else f"{server}/checklist/{test_id}.m3u8"
@@ -132,10 +177,10 @@ def get_andro_content():
         print("Andro Panel: Aktif sunucu bulunamadi.")
         return results
 
-    # 4) M3U listesini olustur
+    # M3U olustur
     for server in active_servers:
         server = server.rstrip('/')
-        for cid, cname in channels:
+        for cid, cname in all_channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
             entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="TineTv", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
