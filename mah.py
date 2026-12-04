@@ -91,47 +91,41 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
     
-    # 1. script4.js dosyasını bulup içerisindeki maç/yayın verilerini çekmeyi deneyelim
+    # script4.js veya sayfa içerisindeki karsilasmalar / futbolMatches dizilerini okuma
     match_channels = []
     try:
         main_response = requests.get(active_site, headers=headers, verify=False, timeout=10)
         soup = BeautifulSoup(main_response.text, 'html.parser')
         
-        # script4.js veya benzeri veri kaynaklarını yakalayalım
+        # script4.js dosyasını bulup içeriğini çekelim
+        script_texts = main_response.text
         script_tags = soup.find_all('script', src=True)
-        script4_url = ""
         for s in script_tags:
-            if "script4" in s['src'] or "match" in s['src'] or "main" in s['src']:
-                script4_url = s['src']
-                if not script4_url.startswith("http"):
-                    script4_url = active_site.rstrip('/') + "/" + script4_url.lstrip('/')
-                break
-        
-        # Eğer script4.js bulunursa içeriğini okuyup maç id'lerini çekelim
-        script_text = main_response.text
-        if script4_url:
-            try:
-                js_resp = requests.get(script4_url, headers=headers, verify=False, timeout=5)
-                script_text += "\n" + js_resp.text
-            except:
-                pass
+            src = s['src']
+            if 'script4' in src or 'match' in src or 'main' in src:
+                if not src.startswith('http'):
+                    src = active_site.rstrip('/') + '/' + src.lstrip('/')
+                try:
+                    js_res = requests.get(src, headers=headers, verify=False, timeout=5)
+                    script_texts += "\n" + js_res.text
+                except:
+                    pass
 
-        # data-url içindeki veya genel metindeki id'leri/yayın yollarını regex ile ayıklayalım
-        found_data_urls = re.findall(r'data-url=["\']?([^"\'>\s]+)', script_text, re.IGNORECASE)
-        found_ids = re.findall(r'(?:id=|mac=|match=|event=)([a-zA-Z0-9_-]+)', script_text, re.IGNORECASE)
+        # karsilasmalar, futbolMatches gibi değişken tanımlarını veya id'leri yakalayalım
+        found_matches = re.findall(r'(?:id|matchId|macId|slug|url)\s*[:=]\s*["\']([a-zA-Z0-9_-]+)["\']', script_texts, re.IGNORECASE)
+        found_data_urls = re.findall(r'data-url=["\']?([^"\'>\s]+)', script_texts, re.IGNORECASE)
         
-        all_found = set(found_data_urls + found_ids)
+        all_found = set(found_matches + found_data_urls)
         existing_ids = {c[0] for c in channels}
         
         for item in all_found:
-            # URL veya ID ayıklaması
             m_id = item.split('/')[-1].replace('.html', '').replace('.php', '')
             if m_id and m_id not in existing_ids and len(m_id) > 2 and not m_id.startswith("androstream"):
-                match_channels.append((m_id, f"TR: Maç Yayını - {m_id}"))
+                match_channels.append((m_id, f"TR: Canlı Maç - {m_id}"))
 
-        print(f"Bulunan Dinamik Maç/Yayın Sayısı: {len(match_channels)}")
+        print(f"Script içerisinden bulunan maç/yayın sayısı: {len(match_channels)}")
     except Exception as e:
-        print(f"Maç listesi taranırken hata oluştu: {e}")
+        print(f"Maçlar taranırken hata oluştu: {e}")
 
     # Sunucu havuzunu bulmak için event sayfasına bağlanıyoruz
     event_url = f"{active_site}/event.html?id=androstreamlivebs1"
@@ -178,7 +172,7 @@ def get_andro_content():
                 entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Spor Kanallari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
                 results.append(entry)
 
-        # Dinamik Maçlar Kategorisi
+        # Dinamik Maçlar (script4.js içindekiler)
         for cid, cname in match_channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
