@@ -24,7 +24,7 @@ def get_andro_content():
     base_pattern = "https://mahsunsports{}.xyz"
     headers = HEADERS.copy()
 
-    # SABIT KANAL LISTESI (KALDI)
+    # SABIT KANAL LISTESI
     channels = [
         ("androstreamlivebiraz1", 'TR:citron 1 HD'),
         ("androstreamlivebs1", 'TR:citroen 1 HD'),
@@ -99,9 +99,12 @@ def get_andro_content():
     try:
         script4_url = f"{active_site}/script4.js"
         r_script4 = requests.get(script4_url, headers=headers, verify=False, timeout=15)
+        # UTF-8 olarak decode et (Turkce karakterler duzgun gelsin)
+        script4_text = r_script4.content.decode('utf-8', errors='replace')
+
         karsilasmalar_match = re.search(
             r'karsilasmalar\s*=\s*(\[.*?\])\s*;',
-            r_script4.text,
+            script4_text,
             re.DOTALL
         )
         if karsilasmalar_match:
@@ -110,17 +113,15 @@ def get_andro_content():
 
             for m in matches_data:
                 url_field = m.get("url", "")
-                # /event.html?id=androstreamlivebs1 -> androstreamlivebs1
                 id_match = re.search(r'id=([a-zA-Z0-9_\-]+)', url_field)
                 if id_match:
                     cid = id_match.group(1)
                     cname = m.get("title", cid)
-                    # Tarih ve lig bilgisini de ekle
-                    tarih = m.get("tarih", "")
-                    league = m.get("league", "")
+                    time_str = m.get("time", "")
                     live = m.get("live", False)
-                    live_tag = " [CANLI]" if live else ""
-                    full_name = f"{cname}{live_tag} | {league} | {tarih}"
+                    live_tag = " 🔴" if live else ""
+                    # Sadece mac adi + saat
+                    full_name = f"{cname}{live_tag} | {time_str}"
                     matches_channels.append((cid, full_name))
         else:
             print("Matches (karsilasmalar) bulunamadi.")
@@ -128,7 +129,7 @@ def get_andro_content():
         print(f"Matches cekme hatasi: {e}")
 
     # Channels + Matches birlestir (tekrar yok)
-    all_channels = list(channels)  # Sabit kanallar once
+    all_channels = list(channels)
     existing_ids = {c[0] for c in all_channels}
     for cid, cname in matches_channels:
         if cid not in existing_ids:
