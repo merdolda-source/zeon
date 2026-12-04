@@ -17,11 +17,12 @@ OUTPUT_FILENAME = "mah.m3u"
 STATIC_LOGO = "https://i.hizliresim.com/ogiz7xbm.jpg"
 
 def get_andro_content():
-    print("--- Andro Panel -")
+    print("--- Andro Panel ---")
     results = []
     base_pattern = "https://mahsunsports{}.xyz"
     headers = HEADERS.copy()
 
+    # Sabit Kanallar
     channels = [
         ("androstreamlivebiraz1", 'TR:beIN Sport 1 HD'),
         ("androstreamlivebs1", 'TR:beIN Sport 1 HD'),
@@ -42,15 +43,15 @@ def get_andro_content():
         ("androstreamlivesm2", 'TR:Smart Sport 2 HD'),
         ("androstreamlivees1", 'TR:Euro Sport 1 HD'),
         ("androstreamlivees2", 'TR:Euro Sport 2 HD'),
-        ("androstreamliveexn", 'TR:Exxen HD'),
-        ("androstreamliveexn1", 'TR:Exxen 1 HD'),
-        ("androstreamliveexn2", 'TR:Exxen 2 HD'),
-        ("androstreamliveexn3", 'TR:Exxen 3 HD'),
-        ("androstreamliveexn4", 'TR:Exxen 4 HD'),
-        ("androstreamliveexn5", 'TR:Exxen 5 HD'),
-        ("androstreamliveexn6", 'TR:Exxen 6 HD'),
-        ("androstreamliveexn7", 'TR:Exxen 7 HD'),
-        ("androstreamliveexn8", 'TR:Exxen 8 HD'),
+        ("androstreamliveexn', 'TR:Exxen HD'),
+        ("androstreamliveexn1', 'TR:Exxen 1 HD'),
+        ("androstreamliveexn2', 'TR:Exxen 2 HD'),
+        ("androstreamliveexn3', 'TR:Exxen 3 HD'),
+        ("androstreamliveexn4', 'TR:Exxen 4 HD'),
+        ("androstreamliveexn5', 'TR:Exxen 5 HD'),
+        ("androstreamliveexn6', 'TR:Exxen 6 HD'),
+        ("androstreamliveexn7', 'TR:Exxen 7 HD'),
+        ("androstreamliveexn8', 'TR:Exxen 8 HD'),
         ("androstreamlivelivetb", 'TR:Tabii HD'),
         ("androstreamlivetb1", 'TR:Tabii 1 HD'),
         ("androstreamlivetb2", 'TR:Tabii 2 HD'),
@@ -88,9 +89,24 @@ def get_andro_content():
         return results
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
-    event_url = f"{active_site}/event.html?id=androstreamlivebs1"
-    print(f"Event sayfasi kontrol ediliyor: {event_url}")
+    
+    # Ana sayfadan veya maç listesini barındıran sayfadan match ID'lerini çekme mekanizması
+    match_channels = []
+    try:
+        main_page = requests.get(active_site, headers=headers, verify=False, timeout=10).text
+        # Sayfa içerisindeki maç ID'leri veya link yapılarına göre regex araması
+        # Örnek olarak andromatch veya benzeri id kalıplarını yakalayabiliriz:
+        found_matches = re.findall(r'id=([a-zA-Z0-9_-]*(?:match|mac|spor|live)[a-zA-Z0-9_-]*)', main_page, re.IGNORECASE)
+        for m_id in set(found_matches):
+            if m_id not in [c[0] for c in channels]:
+                match_channels.append((m_id, f"TR: Canlı Maç - {m_id}"))
+    except Exception as e:
+        print(f"Maç listesi taranırken hata oluştu: {e}")
 
+    # Toplam taranacak kanal listesine dinamik maçları da ekleyelim
+    all_targets = channels + match_channels
+
+    event_url = f"{active_site}/event.html?id=androstreamlivebs1"
     try:
         r2 = requests.get(event_url, headers=headers, verify=False, timeout=10)
         h2_text = r2.text
@@ -123,7 +139,7 @@ def get_andro_content():
 
     for server in active_servers:
         server = server.rstrip('/')
-        for cid, cname in channels:
+        for cid, cname in all_targets:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
             entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="TineTv", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
@@ -133,7 +149,7 @@ def get_andro_content():
 
 
 def main():
-    print(" AndroTV Bot Başladı...")
+    print("AndroTV Bot Başladı...")
     all_content = ["#EXTM3U"]
     all_content.extend(get_andro_content())
 
