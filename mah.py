@@ -4,6 +4,7 @@ import urllib3
 import warnings
 import os
 import concurrent.futures
+from bs4 import BeautifulSoup
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 warnings.filterwarnings('ignore')
@@ -90,18 +91,25 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
     
-    # Aktif maçları (matches) yakalama fonksiyonu
+    # FUTBOL kategorisine ait maç kartlarını/öğelerini BeautifulSoup ile çekme
     match_channels = []
     try:
-        main_page = requests.get(active_site, headers=headers, verify=False, timeout=10).text
-        # Sayfadaki maç/matches ile ilgili id veya link kalıplarını regex ile çekiyoruz
-        found_matches = re.findall(r'id=([a-zA-Z0-9_-]*(?:match|mac|spor|live|event)[a-zA-Z0-9_-]*)', main_page, re.IGNORECASE)
+        main_response = requests.get(active_site, headers=headers, verify=False, timeout=10)
+        soup = BeautifulSoup(main_response.text, 'html.parser')
+        
+        # data-target="football" butonuna ait içerikleri veya bu filtreye bağlı maç konteynerlerini arıyoruz
+        # Genellikle futbol maçları belirli bir class veya data-category altında tutulur
+        match_elements = soup.select('[data-category="football"], .football-match, [data-target="football"] ~ * [id], .match-item')
+        
+        # Eğer doğrudan element bulunamazsa sayfadaki tüm maç ID kalıplarını tarayalım
+        found_matches = re.findall(r'(?:data-id|id|href)=["\']?([a-zA-Z0-9_-]*(?:match|mac|spor|live|event| futbol)[a-zA-Z0-9_-]*)', main_response.text, re.IGNORECASE)
         
         existing_ids = {c[0] for c in channels}
         for m_id in set(found_matches):
-            if m_id not in existing_ids and not m_id.startswith("androstreamlivebs"):
-                match_channels.append((m_id, f"TR: Canlı Maç - {m_id}"))
-        print(f"Bulunan Dinamik Maç Sayısı: {len(match_channels)}")
+            if m_id not in existing_ids and not m_id.startswith("androstreamlivebs") and len(m_id) > 3:
+                match_channels.append((m_id, f"TR: Futbol Maçı - {m_id}"))
+                
+        print(f"Bulunan Futbol / Maç Yayın Sayısı: {len(match_channels)}")
     except Exception as e:
         print(f"Maç listesi taranırken hata oluştu: {e}")
 
@@ -137,12 +145,11 @@ def get_andro_content():
         except:
             continue
 
-    # Tekrar eden kayıtları engellemek için url'leri kümede (set) tutalım
     added_links = set()
 
-    # Önce sabit kanalları ekleyelim (ilk aktif sunucu üzerinden)
     if active_servers:
         server = active_servers[0].rstrip('/')
+        # Sabit Kanallar
         for cid, cname in channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
@@ -151,13 +158,13 @@ def get_andro_content():
                 entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Spor Kanallari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
                 results.append(entry)
 
-        # Sonra dinamik maçları (matches) ayrı kategori olarak ekleyelim
+        # Futbol Maçları Kategorisi
         for cid, cname in match_channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
             if final_url not in added_links:
                 added_links.add(final_url)
-                entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Canli Maclar", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
+                entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Futbol Maclari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
                 results.append(entry)
 
     return results
