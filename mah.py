@@ -43,15 +43,15 @@ def get_andro_content():
         ("androstreamlivesm2", 'TR:Smart Sport 2 HD'),
         ("androstreamlivees1", 'TR:Euro Sport 1 HD'),
         ("androstreamlivees2", 'TR:Euro Sport 2 HD'),
-        ("androstreamliveexn', 'TR:Exxen HD'),
-        ("androstreamliveexn1', 'TR:Exxen 1 HD'),
-        ("androstreamliveexn2', 'TR:Exxen 2 HD'),
-        ("androstreamliveexn3', 'TR:Exxen 3 HD'),
-        ("androstreamliveexn4', 'TR:Exxen 4 HD'),
-        ("androstreamliveexn5', 'TR:Exxen 5 HD'),
-        ("androstreamliveexn6', 'TR:Exxen 6 HD'),
-        ("androstreamliveexn7', 'TR:Exxen 7 HD'),
-        ("androstreamliveexn8', 'TR:Exxen 8 HD'),
+        ("androstreamliveexn", 'TR:Exxen HD'),
+        ("androstreamliveexn1", 'TR:Exxen 1 HD'),
+        ("androstreamliveexn2", 'TR:Exxen 2 HD'),
+        ("androstreamliveexn3", 'TR:Exxen 3 HD'),
+        ("androstreamliveexn4", 'TR:Exxen 4 HD'),
+        ("androstreamliveexn5", 'TR:Exxen 5 HD'),
+        ("androstreamliveexn6", 'TR:Exxen 6 HD'),
+        ("androstreamliveexn7", 'TR:Exxen 7 HD'),
+        ("androstreamliveexn8", 'TR:Exxen 8 HD'),
         ("androstreamlivelivetb", 'TR:Tabii HD'),
         ("androstreamlivetb1", 'TR:Tabii 1 HD'),
         ("androstreamlivetb2", 'TR:Tabii 2 HD'),
@@ -90,12 +90,10 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
     
-    # Ana sayfadan veya maç listesini barındıran sayfadan match ID'lerini çekme mekanizması
+    # Maç ID'lerini dinamik olarak çekme
     match_channels = []
     try:
         main_page = requests.get(active_site, headers=headers, verify=False, timeout=10).text
-        # Sayfa içerisindeki maç ID'leri veya link yapılarına göre regex araması
-        # Örnek olarak andromatch veya benzeri id kalıplarını yakalayabiliriz:
         found_matches = re.findall(r'id=([a-zA-Z0-9_-]*(?:match|mac|spor|live)[a-zA-Z0-9_-]*)', main_page, re.IGNORECASE)
         for m_id in set(found_matches):
             if m_id not in [c[0] for c in channels]:
@@ -103,7 +101,6 @@ def get_andro_content():
     except Exception as e:
         print(f"Maç listesi taranırken hata oluştu: {e}")
 
-    # Toplam taranacak kanal listesine dinamik maçları da ekleyelim
     all_targets = channels + match_channels
 
     event_url = f"{active_site}/event.html?id=androstreamlivebs1"
