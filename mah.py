@@ -90,19 +90,22 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
     
-    # Maç ID'lerini dinamik olarak çekme
+    # Aktif maçları (matches) yakalama fonksiyonu
     match_channels = []
     try:
         main_page = requests.get(active_site, headers=headers, verify=False, timeout=10).text
-        found_matches = re.findall(r'id=([a-zA-Z0-9_-]*(?:match|mac|spor|live)[a-zA-Z0-9_-]*)', main_page, re.IGNORECASE)
+        # Sayfadaki maç/matches ile ilgili id veya link kalıplarını regex ile çekiyoruz
+        found_matches = re.findall(r'id=([a-zA-Z0-9_-]*(?:match|mac|spor|live|event)[a-zA-Z0-9_-]*)', main_page, re.IGNORECASE)
+        
+        existing_ids = {c[0] for c in channels}
         for m_id in set(found_matches):
-            if m_id not in [c[0] for c in channels]:
+            if m_id not in existing_ids and not m_id.startswith("androstreamlivebs"):
                 match_channels.append((m_id, f"TR: Canlı Maç - {m_id}"))
+        print(f"Bulunan Dinamik Maç Sayısı: {len(match_channels)}")
     except Exception as e:
         print(f"Maç listesi taranırken hata oluştu: {e}")
 
-    all_targets = channels + match_channels
-
+    # Sunucu havuzunu bulmak için event sayfasına bağlanıyoruz
     event_url = f"{active_site}/event.html?id=androstreamlivebs1"
     try:
         r2 = requests.get(event_url, headers=headers, verify=False, timeout=10)
@@ -134,13 +137,28 @@ def get_andro_content():
         except:
             continue
 
-    for server in active_servers:
-        server = server.rstrip('/')
-        for cid, cname in all_targets:
+    # Tekrar eden kayıtları engellemek için url'leri kümede (set) tutalım
+    added_links = set()
+
+    # Önce sabit kanalları ekleyelim (ilk aktif sunucu üzerinden)
+    if active_servers:
+        server = active_servers[0].rstrip('/')
+        for cid, cname in channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
-            entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="TineTv", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
-            results.append(entry)
+            if final_url not in added_links:
+                added_links.add(final_url)
+                entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Spor Kanallari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
+                results.append(entry)
+
+        # Sonra dinamik maçları (matches) ayrı kategori olarak ekleyelim
+        for cid, cname in match_channels:
+            final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
+            final_url = final_url.replace("checklist//", "checklist/")
+            if final_url not in added_links:
+                added_links.add(final_url)
+                entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Canli Maclar", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
+                results.append(entry)
 
     return results
 
