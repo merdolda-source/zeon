@@ -3,10 +3,8 @@ import re
 import urllib3
 import warnings
 import os
-import json
 import concurrent.futures
-from datetime import datetime
-from bs4 import BeautifulSoup
+import json
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 warnings.filterwarnings('ignore')
@@ -19,52 +17,12 @@ HEADERS = {
 OUTPUT_FILENAME = "mah.m3u"
 STATIC_LOGO = "https://i.hizliresim.com/ogiz7xbm.jpg"
 
+
 def get_andro_content():
     print("--- Andro Panel ---")
     results = []
     base_pattern = "https://mahsunsports{}.xyz"
     headers = HEADERS.copy()
-
-    # Sabit Kanallar
-    channels = [
-        ("androstreamlivebiraz1", 'TR:beIN Sport 1 HD'),
-        ("androstreamlivebs1", 'TR:beIN Sport 1 HD'),
-        ("androstreamlivebs2", 'TR:beIN Sport 2 HD'),
-        ("androstreamlivebs3", 'TR:beIN Sport 3 HD'),
-        ("androstreamlivebs4", 'TR:beIN Sport 4 HD'),
-        ("androstreamlivebs5", 'TR:beIN Sport 5 HD'),
-        ("androstreamlivebsm1", 'TR:beIN Sport Max 1 HD'),
-        ("androstreamlivebsm2", 'TR:beIN Sport Max 2 HD'),
-        ("androstreamlivess1", 'TR:S Sport 1 HD'),
-        ("androstreamlivess2", 'TR:S Sport 2 HD'),
-        ("androstreamlivets", 'TR:Tivibu Sport HD'),
-        ("androstreamlivets1", 'TR:Tivibu Sport 1 HD'),
-        ("androstreamlivets2", 'TR:Tivibu Sport 2 HD'),
-        ("androstreamlivets3", 'TR:Tivibu Sport 3 HD'),
-        ("androstreamlivets4", 'TR:Tivibu Sport 4 HD'),
-        ("androstreamlivesm1", 'TR:Smart Sport 1 HD'),
-        ("androstreamlivesm2", 'TR:Smart Sport 2 HD'),
-        ("androstreamlivees1", 'TR:Euro Sport 1 HD'),
-        ("androstreamlivees2", 'TR:Euro Sport 2 HD'),
-        ("androstreamliveexn", 'TR:Exxen HD'),
-        ("androstreamliveexn1", 'TR:Exxen 1 HD'),
-        ("androstreamliveexn2", 'TR:Exxen 2 HD'),
-        ("androstreamliveexn3", 'TR:Exxen 3 HD'),
-        ("androstreamliveexn4", 'TR:Exxen 4 HD'),
-        ("androstreamliveexn5", 'TR:Exxen 5 HD'),
-        ("androstreamliveexn6", 'TR:Exxen 6 HD'),
-        ("androstreamliveexn7", 'TR:Exxen 7 HD'),
-        ("androstreamliveexn8", 'TR:Exxen 8 HD'),
-        ("androstreamlivelivetb", 'TR:Tabii HD'),
-        ("androstreamlivetb1", 'TR:Tabii 1 HD'),
-        ("androstreamlivetb2", 'TR:Tabii 2 HD'),
-        ("androstreamlivetb3", 'TR:Tabii 3 HD'),
-        ("androstreamlivetb4", 'TR:Tabii 4 HD'),
-        ("androstreamlivetb5", 'TR:Tabii 5 HD'),
-        ("androstreamlivetb6", 'TR:Tabii 6 HD'),
-        ("androstreamlivetb7", 'TR:Tabii 7 HD'),
-        ("androstreamlivetb8", 'TR:Tabii 8 HD'),
-    ]
 
     def check_domain(index):
         url = base_pattern.format(index)
@@ -92,57 +50,11 @@ def get_andro_content():
         return results
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
-    
-    match_channels = []
-    try:
-        main_response = requests.get(active_site, headers=headers, verify=False, timeout=10)
-        soup = BeautifulSoup(main_response.text, 'html.parser')
-        
-        script_texts = main_response.text
-        script_tags = soup.find_all('script', src=True)
-        for s in script_tags:
-            src = s['src']
-            if 'script4' in src or 'match' in src or 'main' in src:
-                if not src.startswith('http'):
-                    src = active_site.rstrip('/') + '/' + src.lstrip('/')
-                try:
-                    js_res = requests.get(src, headers=headers, verify=False, timeout=5)
-                    script_texts += "\n" + js_res.text
-                except:
-                    pass
 
-        matches_found = re.findall(r'\{[^}]*?"live"\s*:\s*(?:true|1)[^}]*?\}', script_texts, re.IGNORECASE | re.DOTALL)
-        
-        for obj_str in matches_found:
-            try:
-                cleaned_str = re.sub(r'(\w+):', r'"\1":', obj_str)
-                cleaned_str = cleaned_str.replace("'", '"')
-                data = json.loads(cleaned_str)
-                
-                if data.get("live") is True or data.get("live") == 1:
-                    title = data.get("title", "Canlı Maç")
-                    league = data.get("league", "Canlı")
-                    url_val = data.get("url", "")
-                    sort_key = data.get("_sort_key", "")
-                    
-                    if sort_key:
-                        print(f"Aktif Maç Bulundu [Zaman: {sort_key}]: {title}")
-
-                    m_id_match = re.search(r'id=([a-zA-Z0-9_-]+)', url_val)
-                    if m_id_match:
-                        m_id = m_id_match.group(1)
-                        league = league.replace("Ã¼", "ü").replace("Ä°", "İ").replace("ÅŸ", "ş")
-                        clean_name = f"{league} - {title}"
-                        match_channels.append((m_id, clean_name))
-            except:
-                pass
-
-        match_channels = list(set(match_channels))
-        print(f"Filtrelenen Aktif (live: true) maç sayısı: {len(match_channels)}")
-    except Exception as e:
-        print(f"Maçlar filtrelenirken hata oluştu: {e}")
-
+    # Sayfadaki matches verisini bulmak icin ilk once event.html?id=... sayfasini aciyoruz
     event_url = f"{active_site}/event.html?id=androstreamlivebs1"
+    print(f"Event sayfasi kontrol ediliyor: {event_url}")
+
     try:
         r2 = requests.get(event_url, headers=headers, verify=False, timeout=10)
         h2_text = r2.text
@@ -150,6 +62,7 @@ def get_andro_content():
         print(f"Andro Panel: Event sayfasi alinamadi. Hata: {e}")
         return results
 
+    # 1) baseurls dizisini al
     baseurl_match = re.search(r'baseurls\s*=\s*\[(.*?)\]', h2_text, re.DOTALL | re.IGNORECASE)
     if not baseurl_match:
         print("Andro Panel: baseurls dizisi event sayfasinda bulunamadi.")
@@ -160,8 +73,50 @@ def get_andro_content():
     servers = list(set(servers))
     print(f"Bulunan Sunucular: {servers}")
 
+    # 2) matches / channels verisini otomatik al
+    channels = []
+
+    # matches = [...] seklinde JS dizisi
+    matches_match = re.search(r'matches\s*=\s*(\[.*?\])\s*;', h2_text, re.DOTALL | re.IGNORECASE)
+    if matches_match:
+        try:
+            matches_data = json.loads(matches_match.group(1))
+            for m in matches_data:
+                cid = m.get("id") or m.get("channel_id") or m.get("cid") or ""
+                cname = m.get("name") or m.get("title") or m.get("channel_name") or cid
+                if cid:
+                    channels.append((cid, cname))
+        except Exception as e:
+            print(f"Andro Panel: matches JSON parse edilemedi: {e}")
+
+    # Eger matches yoksa, event.html sayfasindaki id=... linklerinden kanal listesi cikart
+    if not channels:
+        id_links = re.findall(r'event\.html\?id=([a-zA-Z0-9_\-]+)', h2_text)
+        id_links = list(dict.fromkeys(id_links))  # sirayi koruyarak tekil yap
+        for cid in id_links:
+            channels.append((cid, cid))
+
+    # Hala yoksa, ana sayfada kanal listesi olabilir
+    if not channels:
+        try:
+            r_home = requests.get(active_site, headers=headers, verify=False, timeout=10)
+            home_text = r_home.text
+            id_links = re.findall(r'event\.html\?id=([a-zA-Z0-9_\-]+)', home_text)
+            id_links = list(dict.fromkeys(id_links))
+            for cid in id_links:
+                channels.append((cid, cid))
+        except Exception as e:
+            print(f"Andro Panel: Ana sayfa alinamadi: {e}")
+
+    if not channels:
+        print("Andro Panel: Hic kanal bulunamadi.")
+        return results
+
+    print(f"Bulunan Kanal Sayisi: {len(channels)}")
+
+    # 3) Aktif sunuculari test et
     active_servers = []
-    test_id = "androstreamlivebs1"
+    test_id = channels[0][0]
     for server in servers:
         server = server.rstrip('/')
         test_url = f"{server}/{test_id}.m3u8" if "checklist" in server else f"{server}/checklist/{test_id}.m3u8"
@@ -173,31 +128,24 @@ def get_andro_content():
         except:
             continue
 
-    added_links = set()
+    if not active_servers:
+        print("Andro Panel: Aktif sunucu bulunamadi.")
+        return results
 
-    if active_servers:
-        server = active_servers[0].rstrip('/')
+    # 4) M3U listesini olustur
+    for server in active_servers:
+        server = server.rstrip('/')
         for cid, cname in channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
-            if final_url not in added_links:
-                added_links.add(final_url)
-                entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Spor Kanallari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
-                results.append(entry)
-
-        for cid, cname in match_channels:
-            final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
-            final_url = final_url.replace("checklist//", "checklist/")
-            if final_url not in added_links:
-                added_links.add(final_url)
-                entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Canli Maclar", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
-                results.append(entry)
+            entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="TineTv", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
+            results.append(entry)
 
     return results
 
 
 def main():
-    print("AndroTV Bot Başladı...")
+    print(" AndroTV Bot Başladı...")
     all_content = ["#EXTM3U"]
     all_content.extend(get_andro_content())
 
