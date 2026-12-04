@@ -3,6 +3,7 @@ import re
 import urllib3
 import warnings
 import os
+import json
 import concurrent.futures
 from bs4 import BeautifulSoup
 
@@ -91,13 +92,12 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
     
-    # script4.js veya sayfa içerisindeki karsilasmalar / futbolMatches dizilerini okuma
+    # script4.js veya benzeri JS dosyalarından live: true olan maçları parse etme
     match_channels = []
     try:
         main_response = requests.get(active_site, headers=headers, verify=False, timeout=10)
         soup = BeautifulSoup(main_response.text, 'html.parser')
         
-        # script4.js dosyasını bulup içeriğini çekelim
         script_texts = main_response.text
         script_tags = soup.find_all('script', src=True)
         for s in script_tags:
@@ -111,21 +111,52 @@ def get_andro_content():
                 except:
                     pass
 
-        # karsilasmalar, futbolMatches gibi değişken tanımlarını veya id'leri yakalayalım
-        found_matches = re.findall(r'(?:id|matchId|macId|slug|url)\s*[:=]\s*["\']([a-zA-Z0-9_-]+)["\']', script_texts, re.IGNORECASE)
-        found_data_urls = re.findall(r'data-url=["\']?([^"\'>\s]+)', script_texts, re.IGNORECASE)
+        # JSON benzeri objeleri veya metin içerisindeki nesneleri ayıklamak için regex
+        # live: true veya live:"true" veya live:1 olan yapıları hedefliyoruz
+        matches_found = re.findall(r'\{[^}]*?"live"\s*:\s*(?:true|1)[^}]*?\}', script_texts, re.IGNORECASE | re.DOTALL)
         
-        all_found = set(found_matches + found_data_urls)
-        existing_ids = {c[0] for c in channels}
-        
-        for item in all_found:
-            m_id = item.split('/')[-1].replace('.html', '').replace('.php', '')
-            if m_id and m_id not in existing_ids and len(m_id) > 2 and not m_id.startswith("androstream"):
-                match_channels.append((m_id, f"TR: Canlı Maç - {m_id}"))
+        # Eğer doğrudan JSON dizisi yakalanamazsa alternatif olarak nesne bloklarını tarayalım
+        for obj_str in matches_found:
+            try:
+                # Temizlik ve format düzeltmeleri
+                cleaned_str = re.sub(r'(\w+):', r'"\1":', obj_str) # Anahtarları tırnak içine al
+                cleaned_str = cleaned_str.replace("'", '"')
+                data = json.loads(cleaned_str)
+                
+                if data.get("live") is True or data.get("live") == 1:
+                    title = data.get("title", "Canlı Maç")
+                    league = data.get("league", "Canlı")
+                    url_val = data.get("url", "")
+                    
+                    # URL içerisinden ID ayıklama (örn: /event.html?id=androstreamlivebs1 -> androstreamlivebs1)
+                    m_id_match = re.search(r'id=([a-zA-Z0-9_-]+)', url_val)
+                    if m_id_match:
+                        m_id = m_id_match.group(1)
+                        clean_name = f"{league} - {title}"
+                        match_channels.append((m_id, clean_name))
+            except:
+                pass
 
-        print(f"Script içerisinden bulunan maç/yayın sayısı: {len(match_channels)}")
+        # Alternatif olarak doğrudan URL içinde geçen ID'leri ve live durumlarını yakalama
+        if not match_channels:
+            general_blocks = re.findall(r'\{[^}]*?url[^}]*?\}', script_texts, re.DOTALL)
+            for block in general_blocks:
+                if '"live":true' in block.replace(" ", "") or '"live": 1' in block.replace(" ", ""):
+                    url_match = re.search(r'url["\']?\s*:\s*["\']([^"\']+)["\']', block)
+                    title_match = re.search(r'title["\']?\s*:\s*["\']([^"\']+)["\']', block)
+                    if url_match:
+                        u = url_match.group(1)
+                        t = title_match.group(1) if title_match else "Canlı Maç"
+                        m_id_match = re.search(r'id=([a-zA-Z0-9_-]+)', u)
+                        if m_id_match:
+                            m_id = m_id_match.group(1)
+                            match_channels.append((m_id, f"Canlı: {t}"))
+
+        # Benzersiz hale getirelim
+        match_channels = list(set(match_channels))
+        print(f"Aktif (live: true) maç sayısı: {len(match_channels)}")
     except Exception as e:
-        print(f"Maçlar taranırken hata oluştu: {e}")
+        print(f"Maçlar filtrelenirken hata oluştu: {e}")
 
     # Sunucu havuzunu bulmak için event sayfasına bağlanıyoruz
     event_url = f"{active_site}/event.html?id=androstreamlivebs1"
@@ -172,7 +203,7 @@ def get_andro_content():
                 entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Spor Kanallari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
                 results.append(entry)
 
-        # Dinamik Maçlar (script4.js içindekiler)
+        # Yalnızca live: true olan Dinamik Maçlar
         for cid, cname in match_channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
