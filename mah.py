@@ -91,25 +91,38 @@ def get_andro_content():
 
     print(f"Andro Panel Guncel Domain Bulundu: {active_site}")
     
-    # FUTBOL kategorisine ait maç kartlarını/öğelerini BeautifulSoup ile çekme
+    # Doğrudan id="football" olan div içerisindeki maçları çekme
     match_channels = []
     try:
         main_response = requests.get(active_site, headers=headers, verify=False, timeout=10)
         soup = BeautifulSoup(main_response.text, 'html.parser')
         
-        # data-target="football" butonuna ait içerikleri veya bu filtreye bağlı maç konteynerlerini arıyoruz
-        # Genellikle futbol maçları belirli bir class veya data-category altında tutulur
-        match_elements = soup.select('[data-category="football"], .football-match, [data-target="football"] ~ * [id], .match-item')
-        
-        # Eğer doğrudan element bulunamazsa sayfadaki tüm maç ID kalıplarını tarayalım
-        found_matches = re.findall(r'(?:data-id|id|href)=["\']?([a-zA-Z0-9_-]*(?:match|mac|spor|live|event| futbol)[a-zA-Z0-9_-]*)', main_response.text, re.IGNORECASE)
-        
-        existing_ids = {c[0] for c in channels}
-        for m_id in set(found_matches):
-            if m_id not in existing_ids and not m_id.startswith("androstreamlivebs") and len(m_id) > 3:
-                match_channels.append((m_id, f"TR: Futbol Maçı - {m_id}"))
-                
-        print(f"Bulunan Futbol / Maç Yayın Sayısı: {len(match_channels)}")
+        # id="football" olan div'i buluyoruz
+        football_div = soup.find('div', id='football')
+        if football_div:
+            # Bu div içerisindeki tüm linkleri, butonları veya öğeleri tarayıp id ya da data-id'leri alıyoruz
+            elements_with_id = football_div.find_all(attrs={"id": True})
+            elements_with_data_id = football_div.find_all(attrs={"data-id": True})
+            match_links = football_div.find_all('a', href=True)
+            
+            potential_ids = set()
+            
+            for el in elements_with_id:
+                potential_ids.add(el.get('id'))
+            for el in elements_with_data_id:
+                potential_ids.add(el.get('data-id'))
+            for a in match_links:
+                href = a.get('href', '')
+                match_id_match = re.search(r'(?:id=|/)([a-zA-Z0-9_-]+)(?:\.html)?$', href)
+                if match_id_match:
+                    potential_ids.add(match_id_match.group(1))
+            
+            existing_ids = {c[0] for c in channels}
+            for m_id in potential_ids:
+                if m_id and m_id not in existing_ids and len(m_id) > 2:
+                    match_channels.append((m_id, f"TR: Futbol Maçı - {m_id}"))
+                    
+        print(f"Bulunan Futbol Maç Sayısı (id='football'): {len(match_channels)}")
     except Exception as e:
         print(f"Maç listesi taranırken hata oluştu: {e}")
 
@@ -158,7 +171,7 @@ def get_andro_content():
                 entry = f'#EXTINF:-1 tvg-logo="{STATIC_LOGO}" group-title="Spor Kanallari", {cname}\n#EXTVLCOPT:http-referrer={active_site}/\n{final_url}'
                 results.append(entry)
 
-        # Futbol Maçları Kategorisi
+        # Futbol Maçları Kategorisi (id="football" içindekiler)
         for cid, cname in match_channels:
             final_url = f"{server}/{cid}.m3u8" if "checklist" in server else f"{server}/checklist/{cid}.m3u8"
             final_url = final_url.replace("checklist//", "checklist/")
