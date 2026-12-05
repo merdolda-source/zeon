@@ -3,557 +3,557 @@
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ssport-plus/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ssport-plus/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="365" tvg-name="Ilke TV" tvg-logo="http://ginikoturkish.com/channels/logo/ilke-tv.jpg" group-title="Giniko",Ilke TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ilketv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ilketv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="389" tvg-name="Kanal Avrupa" tvg-logo="http://ginikoturkish.com/channels/logo/kanal-avrupa.png" group-title="Giniko",Kanal Avrupa
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kanalavrupa/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kanalavrupa/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="623" tvg-name="Meltem TV" tvg-logo="http://ginikoturkish.com/channels/logo/meltem-tv.jpg" group-title="Giniko",Meltem TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-meltemtv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-meltemtv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="718" tvg-name="NOW TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/now-tv-epg-.gif" group-title="Giniko",NOW TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-nowtv-live/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-nowtv-live/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="723" tvg-name="Star TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/star-tv-epg-.png" group-title="Giniko",Star TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-star-tv1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-star-tv1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="724" tvg-name="TV8 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tv8-epg-.png" group-title="Giniko",TV8 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tv8-tvs/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tv8-tvs/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="732" tvg-name="TYTTURK" tvg-logo="http://ginikoturkish.com/channels/logo/tytturk.jpg" group-title="Giniko",TYTTURK
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tytturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tytturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="733" tvg-name="TV8.5 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tv8-5-epg-.jpg" group-title="Giniko",TV8.5 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tv8_5/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tv8_5/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="734" tvg-name="Kanal D (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/kanal-d-epg-.jpg" group-title="Giniko",Kanal D (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kanald-1tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kanald-1tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="735" tvg-name="Show TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/show-tv-epg-.png" group-title="Giniko",Show TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-shows-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-shows-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="736" tvg-name="Show Max" tvg-logo="http://ginikoturkish.com/channels/logo/show-max-epg-.png" group-title="Giniko",Show Max
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-showmax/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-showmax/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="738" tvg-name="TV100 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tv100-epg-.jpg" group-title="Giniko",TV100 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tv100/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tv100/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="739" tvg-name="Beyaz TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/beyaz-tv-epg-.png" group-title="Giniko",Beyaz TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-beyaztv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-beyaztv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="740" tvg-name="Kanal 7 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/kanal-7-epg-.jpg" group-title="Giniko",Kanal 7 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kanal7/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kanal7/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="741" tvg-name="Ulke TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/ulke-tv-epg-.png" group-title="Giniko",Ulke TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ulketv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ulketv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="742" tvg-name="Sky 360 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/sky-360-epg-.png" group-title="Giniko",Sky 360 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-sky360/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-sky360/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="743" tvg-name="TRT Turk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-turk-epg-.png" group-title="Giniko",TRT Turk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="744" tvg-name="A2 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/a2-epg-.png" group-title="Giniko",A2 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-atv-a2tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-atv-a2tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="745" tvg-name="TLC Turkiye (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tlc-turkiye-epg-.png" group-title="Giniko",TLC Turkiye (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tlc-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tlc-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="746" tvg-name="DMAX Turkiye" tvg-logo="http://ginikoturkish.com/channels/logo/dmax-turkiye-epg-.png" group-title="Giniko",DMAX Turkiye
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-dmax-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-dmax-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="747" tvg-name="TRT Avaz (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-avaz-epg-.jpg" group-title="Giniko",TRT Avaz (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtavaz/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtavaz/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="749" tvg-name="TRT Spor Yildiz (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-spor-yildiz-epg-.png" group-title="Giniko",TRT Spor Yildiz (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt-spor2/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt-spor2/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="750" tvg-name="A News" tvg-logo="http://ginikoturkish.com/channels/logo/a-news.jpg" group-title="Giniko",A News
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-anews/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-anews/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="751" tvg-name="beIN Sports Haber (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/bein-sports-haber-epg-.jpg" group-title="Giniko",beIN Sports Haber (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-beinsportshaber/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-beinsportshaber/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="752" tvg-name="Fenerbahce TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/fenerbahce-tv.png" group-title="Giniko",Fenerbahce TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-fbtv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-fbtv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="753" tvg-name="Ekol TV" tvg-logo="http://ginikoturkish.com/channels/logo/ekol-tv.jpg" group-title="Giniko",Ekol TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ekoltv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ekoltv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="754" tvg-name="Sports TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/sports-tv-epg-.png" group-title="Giniko",Sports TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-sporttv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-sporttv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="755" tvg-name="beIN Sports Lig Tv1" tvg-logo="http://ginikoturkish.com/channels/logo/bein-sports-lig-tv1.png" group-title="Giniko",beIN Sports Lig Tv1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-lig-tv-1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-lig-tv_1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="756" tvg-name="beIN Sports Lig Tv2" tvg-logo="http://ginikoturkish.com/channels/logo/bein-sports-lig-tv2.png" group-title="Giniko",beIN Sports Lig Tv2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-lig-tv2/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-lig-tv2/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="757" tvg-name="beIN Sports Lig Tv3" tvg-logo="http://ginikoturkish.com/channels/logo/bein-sports-lig-tv3.png" group-title="Giniko",beIN Sports Lig Tv3
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-lig-tv3/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-lig-tv3/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="758" tvg-name="TRT Muzik (EPG)." tvg-logo="http://ginikoturkish.com/channels/logo/trt-muzik-epg-.jpg" group-title="Giniko",TRT Muzik (EPG).
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtmusic/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtmusic/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="760" tvg-name="Diyanet TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/diyanet-tv-epg-.png" group-title="Giniko",Diyanet TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtdiyanet/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtdiyanet/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="761" tvg-name="Yaban TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/yaban-tv-epg-.png" group-title="Giniko",Yaban TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-yaban/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-yaban/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="762" tvg-name="TRT Belgesel (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-belgesel-epg-.png" group-title="Giniko",TRT Belgesel (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtbelgesel/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtbelgesel/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="764" tvg-name="TRT Cocuk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-cocuk-epg-.png" group-title="Giniko",TRT Cocuk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtcocuk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtcocuk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="765" tvg-name="minika Cocuk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/minika-cocuk.png" group-title="Giniko",minika Cocuk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-minikacocuk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-minikacocuk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="766" tvg-name="minika GO (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/minika-go-epg-.png" group-title="Giniko",minika GO (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-minikago/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-minikago/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="768" tvg-name="Cartoon Network TR (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/cartoon-network-tr-epg-.png" group-title="Giniko",Cartoon Network TR (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-cartoontr/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-cartoontr/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="769" tvg-name="NTV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/ntv-epg-.png" group-title="Giniko",NTV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ntv-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ntv-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="770" tvg-name="CNN Turk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/cnn-turk-epg-.png" group-title="Giniko",CNN Turk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-cnnturk-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-cnnturk-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="771" tvg-name="Haber Turk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/haber-turk-epg-.png" group-title="Giniko",Haber Turk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-haberturktv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-haberturktv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="772" tvg-name="Haber Global (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/haber-global-epg-.jpg" group-title="Giniko",Haber Global (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-haber-globaltv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-haber-globaltv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="773" tvg-name="KRT Kultur TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/krt-kultur-tv-epg-.jpg" group-title="Giniko",KRT Kultur TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-krt--tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-krt--tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="774" tvg-name="Ulusal TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/ulusal-tv-epg-.png" group-title="Giniko",Ulusal TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ulusal-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ulusal-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="775" tvg-name="A Haber - (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/a-haber.png" group-title="Giniko",A Haber - (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ahabertv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ahabertv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="776" tvg-name="EkoTurk(EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/ekot-rk-epg-.png" group-title="Giniko",EkoTurk(EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ekoturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ekoturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="777" tvg-name="Kanal 24 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/kanal-24-epg-.png" group-title="Giniko",Kanal 24 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kanal24/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kanal24/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="778" tvg-name="TRT Haber (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-haber-epg-.png" group-title="Giniko",TRT Haber (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trthaber/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trthaber/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="779" tvg-name="TRT World (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-world-epg-.png" group-title="Giniko",TRT World (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtworld/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtworld/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="780" tvg-name="TVNET (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tvnet-epg-.png" group-title="Giniko",TVNET (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tvnettv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tvnettv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="781" tvg-name="Idman TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/idman-tv-epg-.png" group-title="Giniko",Idman TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-idmantv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-idmantv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="782" tvg-name="CBC Sport Azerbaijan (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/cbs-sport-epg-.png" group-title="Giniko",CBC Sport Azerbaijan (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-cbcsport/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-cbcsport/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="785" tvg-name="TRT Spor (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-spor-epg-.png" group-title="Giniko",TRT Spor (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt-sportv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt-sportv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="786" tvg-name="TRT 4K" tvg-logo="http://ginikoturkish.com/channels/logo/trt-4k.jpg" group-title="Giniko",TRT 4K
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt-4k/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt-4k/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="787" tvg-name="TRT 1 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-1-epg-.gif" group-title="Giniko",TRT 1 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt_1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt_1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="790" tvg-name="Spor Smart HD" tvg-logo="http://ginikoturkish.com/channels/logo/spor-smart-hd-epg-.jpg" group-title="Giniko",Spor Smart HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-sporsmarthd/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-sporsmarthd/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="791" tvg-name="S SPORT" tvg-logo="http://ginikoturkish.com/channels/logo/s-sport.jpg" group-title="Giniko",S SPORT
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ssport-1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ssport-1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="793" tvg-name="Spor Smart 2 HD" tvg-logo="http://ginikoturkish.com/channels/logo/spor-smart-2-hd.jpg" group-title="Giniko",Spor Smart 2 HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-sporsmarthd2/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-sporsmarthd2/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="797" tvg-name="Tivibu Spor" tvg-logo="http://ginikoturkish.com/channels/logo/tivibu-spor-1.png" group-title="Giniko",Tivibu Spor
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tivibuspor1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tivibuspor1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="800" tvg-name="Power Turk" tvg-logo="http://ginikoturkish.com/channels/logo/power-turk.gif" group-title="Giniko",Power Turk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-powerturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-powerturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="801" tvg-name="Exxen 1" tvg-logo="http://ginikoturkish.com/channels/logo/exxen-1.png" group-title="Giniko",Exxen 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-exxen--1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-exxen--1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="802" tvg-name="Halk TV - (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/halk-tv-youtube-epg-.png" group-title="Giniko",Halk TV - (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-halk-tvs/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-halk-tvs/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="805" tvg-name="ATV Avrupa (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/atv-avrupa.png" group-title="Giniko",ATV Avrupa (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-atv-avrupa-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-atv-avrupa-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="806" tvg-name="TV8  Int (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tv8-int-epg-.jpg" group-title="Giniko",TV8  Int (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tv8international/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tv8international/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="807" tvg-name="TRT 1 TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-1-tv-epg-.png" group-title="Giniko",TRT 1 TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt1-tveu/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt1-tveu/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="808" tvg-name="TRT Turk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-turk.png" group-title="Giniko",TRT Turk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="809" tvg-name="TRT Spor HD (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-spor-hd-epg-.png" group-title="Giniko",TRT Spor HD (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt-spor1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt-spor1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="811" tvg-name="TRT Muzik (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-muzik.jpg" group-title="Giniko",TRT Muzik (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtmusic/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtmusic/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="812" tvg-name="TRT Cocuk (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-cocuk-epg-.jpg" group-title="Giniko",TRT Cocuk (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trtcocuk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trtcocuk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="813" tvg-name="NTV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/ntv-epg-.png" group-title="Giniko",NTV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ntvtv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ntvtv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="814" tvg-name="Kanal 7 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/kanal-7-epg-.jpg" group-title="Giniko",Kanal 7 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kanal7/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kanal7/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="815" tvg-name="Ulke TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/ulke-tv.png" group-title="Giniko",Ulke TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ulketv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ulketv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="816" tvg-name="ATV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/atv-epg-.jpg" group-title="Giniko",ATV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-atv-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-atv-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="817" tvg-name="Star TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/star-tv-epg-.png" group-title="Giniko",Star TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-star-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-star-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="818" tvg-name="TV8 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/tv8-epg-.png" group-title="Giniko",TV8 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/tv8-hd-tv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/tv8-hd-tv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="819" tvg-name="TRT Haber (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-haber.png" group-title="Giniko",TRT Haber (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trthaber/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trthaber/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="822" tvg-name="A Spor (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/a-spor-epg-.jpg" group-title="Giniko",A Spor (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-asportv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-asportv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="825" tvg-name="TV8" tvg-logo="http://ginikoturkish.com/channels/logo/tv8.jpg" group-title="Giniko",TV8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/tv8-hdtv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/tv8-hdtv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="826" tvg-name="StarTV" tvg-logo="http://ginikoturkish.com/channels/logo/star-tv-.png" group-title="Giniko",StarTV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-startv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-startv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="828" tvg-name="Bein Sports Xtra" tvg-logo="http://ginikoturkish.com/channels/logo/bein-sports-xtra.jpg" group-title="Giniko",Bein Sports Xtra
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/BeinSportsXtra/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/BeinSportsXtra/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="830" tvg-name="TRT Spor HD" tvg-logo="http://ginikoturkish.com/channels/logo/trt-spor-hd-.png" group-title="Giniko",TRT Spor HD
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt-spor1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt-spor1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="831" tvg-name="TRT 1" tvg-logo="http://ginikoturkish.com/channels/logo/trt-1-.png" group-title="Giniko",TRT 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt1-tveu/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt1-tveu/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="872" tvg-name="Sozcu TV (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/sozcu-tv-epg-.png" group-title="Giniko",Sozcu TV (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-sozcu-livetv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-sozcu-livetv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="876" tvg-name="Sat7 Turk" tvg-logo="http://ginikoturkish.com/channels/logo/sat7-turk.gif" group-title="Giniko",Sat7 Turk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-sat7turk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-sat7turk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="880" tvg-name="Kentron TV" tvg-logo="http://ginikoturkish.com/channels/logo/kentron-tv.gif" group-title="Giniko",Kentron TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kentron/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kentron/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="881" tvg-name="1TV Armenia H1" tvg-logo="http://ginikoturkish.com/channels/logo/1tv-armenia-h1.gif" group-title="Giniko",1TV Armenia H1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-1tvar/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-1tvar/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="891" tvg-name="TRT 2 (EPG)" tvg-logo="http://ginikoturkish.com/channels/logo/trt-2-epg-.gif" group-title="Giniko",TRT 2 (EPG)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-trt2/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-trt2/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="904" tvg-name="ARB 24 TV" tvg-logo="http://ginikoturkish.com/channels/logo/arb-24-tv.gif" group-title="Giniko",ARB 24 TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-arb24-tv1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-arb24-tv1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="905" tvg-name="ARB TV" tvg-logo="http://ginikoturkish.com/channels/logo/arb-tv.gif" group-title="Giniko",ARB TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-arb-tv1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-arb-tv1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="906" tvg-name="Ictimai TV" tvg-logo="http://ginikoturkish.com/channels/logo/ictimai-tv.gif" group-title="Giniko",Ictimai TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-ictimaitv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-ictimaitv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="907" tvg-name="Medeniyyet TV" tvg-logo="http://ginikoturkish.com/channels/logo/medeniyyet-tv.gif" group-title="Giniko",Medeniyyet TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-medeniyyet/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-medeniyyet/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="908" tvg-name="Real TV" tvg-logo="http://ginikoturkish.com/channels/logo/real-tv.png" group-title="Giniko",Real TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-realtv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-realtv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="909" tvg-name="Zexer Xeber" tvg-logo="http://ginikoturkish.com/channels/logo/zexer-xeber.png" group-title="Giniko",Zexer Xeber
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-zexer-xeber/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-zexer-xeber/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="911" tvg-name="Kepez TV" tvg-logo="http://ginikoturkish.com/channels/logo/kepez-tv.png" group-title="Giniko",Kepez TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kepez-tv-azeri/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kepez-tv-azeri/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="912" tvg-name="Space TV" tvg-logo="http://ginikoturkish.com/channels/logo/space-tv.jpg" group-title="Giniko",Space TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-spacetv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-spacetv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="913" tvg-name="Start TV" tvg-logo="http://ginikoturkish.com/channels/logo/start-tv.png" group-title="Giniko",Start TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-startv-azer/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-startv-azer/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="915" tvg-name="Kibris BRT1" tvg-logo="http://ginikoturkish.com/channels/logo/kibris-brt1-.png" group-title="Giniko",Kibris BRT1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-brt1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-brt1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="916" tvg-name="TIVI6" tvg-logo="http://ginikoturkish.com/channels/logo/tivi6.jpg" group-title="Giniko",TIVI6
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tivi6/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tivi6/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="917" tvg-name="TV4" tvg-logo="http://ginikoturkish.com/channels/logo/tv4.jpg" group-title="Giniko",TV4
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-tv4/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-tv4/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="918" tvg-name="Dream Turk" tvg-logo="http://ginikoturkish.com/channels/logo/dream-turk.jpg" group-title="Giniko",Dream Turk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-dreamturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-dreamturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="919" tvg-name="Bengu Turk" tvg-logo="http://ginikoturkish.com/channels/logo/bengu-turk.gif" group-title="Giniko",Bengu Turk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-benguturk/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-benguturk/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="920" tvg-name="Kibris BRT2" tvg-logo="http://ginikoturkish.com/channels/logo/kibris-brt2.jpg" group-title="Giniko",Kibris BRT2
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-brt2/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-brt2/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="921" tvg-name="A Para" tvg-logo="http://ginikoturkish.com/channels/logo/a-para.jpg" group-title="Giniko",A Para
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-apara/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-apara/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="922" tvg-name="Bloomberg Haber Turk" tvg-logo="http://ginikoturkish.com/channels/logo/bloomberg-haber-turk.gif" group-title="Giniko",Bloomberg Haber Turk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-bloomberght/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-bloomberght/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="924" tvg-name="Bosnia Hayat" tvg-logo="http://ginikoturkish.com/channels/logo/bosnia-hayat-1.png" group-title="Giniko",Bosnia Hayat
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-BosniaHayat1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-BosniaHayat1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="925" tvg-name="Bosnia BHT1" tvg-logo="http://ginikoturkish.com/channels/logo/bosnia-bht1.gif" group-title="Giniko",Bosnia BHT1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-BosniaBHT1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-BosniaBHT1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="926" tvg-name="Bosnia Arena Sport1" tvg-logo="http://ginikoturkish.com/channels/logo/bosnia-arena-sport1.gif" group-title="Giniko",Bosnia Arena Sport1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-BosniaArenaSport1/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-BosniaArenaSport1/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="945" tvg-name="EuroStar" tvg-logo="http://ginikoturkish.com/channels/logo/eurostar.png" group-title="Giniko",EuroStar
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-eurostar/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-eurostar/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="954" tvg-name="HT Spor" tvg-logo="http://ginikoturkish.com/channels/logo/ht-spor.jpg" group-title="Giniko",HT Spor
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-htspor/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-htspor/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="955" tvg-name="CNBC-E Turk" tvg-logo="http://ginikoturkish.com/channels/logo/cnbc-e-turk.gif" group-title="Giniko",CNBC-E Turk
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-cnbce/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-cnbce/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="975" tvg-name="New Amazon FireTV App" tvg-logo="http://ginikoturkish.com/channels/logo/new-amazon-firetv-app.png" group-title="Giniko",New Amazon FireTV App
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
@@ -563,12 +563,12 @@ https://trn03.tulix.tv/vod/gt-amazon-firetv-promo.mp4/index.m3u8
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/CNN-International/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/CNN-International/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="992" tvg-name="Koza TV" tvg-logo="http://ginikoturkish.com/channels/logo/koza-tv.png" group-title="Giniko",Koza TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
 #EXTVLCOPT:http-origin=https://www.ginikoturkish.com
-https://trn03.tulix.tv/gt-kozatv/index.m3u8?token=ed62f5ad981f3670b4b1563d12d0de3a
+https://trn03.tulix.tv/gt-kozatv/index.m3u8?token=0af37ff7f1dd3542944c4bbbb11a7ddf
 #EXTINF:-1 tvg-id="994" tvg-name="Announcing New Android TV App" tvg-logo="http://ginikoturkish.com/channels/logo/announcing-new-android-tv-app.png" group-title="Giniko",Announcing New Android TV App
 #EXTVLCOPT:http-user-agent=Mozilla/5.0
 #EXTVLCOPT:http-referrer=https://www.ginikoturkish.com/
